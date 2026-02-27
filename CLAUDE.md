@@ -146,6 +146,13 @@ If you're spending too many attempts fighting a website (broken UI, NaN values, 
 - ❌ `diff <(cmd1) <(cmd2)`
 - ✅ Write outputs to temp files first, then diff
 
+### No backslash-escaped whitespace
+- ❌ `find . -name foo\ bar.py`
+- ❌ `cd /my\ path/with\ spaces`
+- ✅ Use single quotes instead: `find . -name 'foo bar.py'`
+- ✅ `cd '/my path/with spaces'`
+- Never use `\ ` (backslash-space) to escape spaces in paths or arguments — always quote the whole argument with single quotes instead
+
 ### No background operators
 - ❌ `command &`
 - ✅ Use the `run_in_background` parameter on the Bash tool
