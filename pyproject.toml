@@ -1,0 +1,21 @@
+[project]
+name = "claude-code-assistant"
+version = "0.1.0"
+description = "Workspace for tasks that Claude Desktop can't do, does poorly, or does slowly"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "httpx",
+    "rich",
+    "pandas",
+    "pyyaml",
+    "beautifulsoup4",
+    "lxml",
+    "defusedxml>=0.7.1",
+    "html2text>=2025.4.15",
+    "pillow>=12.1.1",
+    "markdown>=3.10.2",
+    "pygments>=2.19.2",
+    "python-pptx>=1.0.2",
+    "requests>=2.32.5",
+]

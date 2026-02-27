@@ -1,0 +1,11 @@
+{
+  "enabledPlugins": {
+    "document-skills@anthropic-agent-skills": true
+  },
+  "permissions": {
+    "allow": [
+      "WebFetch(*)",
+      "WebSearch(*)"
+    ]
+  }
+}
