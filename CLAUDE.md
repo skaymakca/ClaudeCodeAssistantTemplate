@@ -118,7 +118,7 @@ If you're spending too many attempts fighting a website (broken UI, NaN values, 
 
 ## Proto-Skills
 
-**Before planning a task**, check [`proto-skills/index.md`](proto-skills/index.md) for reusable scripts and patterns. Past tasks have produced proven solutions for web scraping, DOCX generation, video processing, calendar automation, and more — don't reinvent them.
+**Before planning a task**, check [`proto-skills/index.md`](proto-skills/index.md) for reusable scripts and patterns. Past tasks have produced proven solutions for web scraping and more — don't reinvent them.
 
 **Using a proto-skill:**
 - **Never modify files in other task directories.** Always copy what you need into your own task.
