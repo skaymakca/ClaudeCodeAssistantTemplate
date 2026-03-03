@@ -55,6 +55,10 @@ ClaudeCodeAssistantTemplate/
 ├── .venv/                      # master venv
 ├── .templates/task/             # templates for new tasks ({{NAME}} placeholder, substituted by sed)
 ├── Makefile                    # project commands — run `make` for help
+├── proto-skills/               # reusable patterns catalog — check before planning any task
+│   ├── index.md                # master table of all proto-skills
+│   ├── <skill-name>.md         # detail docs for gotcha-heavy skills
+│   └── sample_scripts/         # generalized, ready-to-copy scripts
 ├── tasks/                      # committable task directories (scripts, plans, reports, process docs)
 │   └── YYYYMMDD-<task-name>/
 │       ├── task.md             # user-written: goal, context, acceptance criteria
@@ -111,6 +115,21 @@ If you're spending too many attempts fighting a website (broken UI, NaN values, 
 - **`.templates/`** — committed templates used by the Makefile. Edit these to change what `make task_new` generates.
 - **`.templates/options-analysis.html`** — HTML template for presenting multi-option decision analyses. Use it when a task involves comparing approaches, tools, or strategies. Copy it into the task's `build/` directory, substitute `{{NAME}}`, and fill in the options, pros/cons, comparison table, and code blocks. Serve locally to preview in Chrome.
 - Keep task directories self-contained — scripts, data, and process docs together
+
+## Proto-Skills
+
+**Before planning a task**, check [`proto-skills/index.md`](proto-skills/index.md) for reusable scripts and patterns. Past tasks have produced proven solutions for web scraping and more — don't reinvent them.
+
+**Using a proto-skill:**
+- **Never modify files in other task directories.** Always copy what you need into your own task.
+- Copy to `scratch/<task>/` for one-off usage, or to `tasks/<task>/scripts/` if the task will be repeated or the script is worth committing.
+- Ready-to-copy sample scripts live in `proto-skills/sample_scripts/` — copy and edit for the task at hand.
+- Adapt the copy for your specific needs (URLs, paths, patterns, etc.).
+
+**Growing the catalog:**
+- When a task produces a reusable script or pattern, add a row to `proto-skills/index.md`.
+- If it has non-obvious gotchas or multiple variants, create a detail doc (`proto-skills/<skill-name>.md`) and link from the table.
+- If it's common enough to warrant a ready-to-copy sample, add a generalized version to `proto-skills/sample_scripts/`.
 
 ## ⚠️ Shell Command Rules ⚠️
 
