@@ -109,6 +109,7 @@ If you're spending too many attempts fighting a website (broken UI, NaN values, 
 - **`build/`** — final output artifacts only (generated docs, PDFs, images, app bundles). Gitignored. Use the same `YYYYMMDD-<task-name>` folder name to match its corresponding task.
 - **`scratch/`** — ephemeral scripts, tooling, and dependencies used to produce outputs (JS generators, `node_modules/`, `package.json`, temp Python scripts, downloaded data). Gitignored. Same `YYYYMMDD-<task-name>` naming. Can be deleted anytime without losing anything important.
 - **`.templates/`** — committed templates used by the Makefile. Edit these to change what `make task_new` generates.
+- **`.templates/options-analysis.html`** — HTML template for presenting multi-option decision analyses. Use it when a task involves comparing approaches, tools, or strategies. Copy it into the task's `build/` directory, substitute `{{NAME}}`, and fill in the options, pros/cons, comparison table, and code blocks. Serve locally to preview in Chrome.
 - Keep task directories self-contained — scripts, data, and process docs together
 
 ## ⚠️ Shell Command Rules ⚠️

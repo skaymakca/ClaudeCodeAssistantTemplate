@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{NAME}}</title>
+<style>
+  :root {
+    --bg: #fafafa;
+    --card: #ffffff;
+    --text: #1a1a2e;
+    --muted: #64748b;
+    --accent: #2563eb;
+    --accent-light: #dbeafe;
+    --border: #e2e8f0;
+    --green: #16a34a;
+    --green-light: #dcfce7;
+    --red: #dc2626;
+    --red-light: #fee2e2;
+    --orange: #ea580c;
+    --orange-light: #fff7ed;
+    --code-bg: #f1f5f9;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 2rem;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    letter-spacing: -0.02em;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 2rem 0 1rem;
+    color: var(--text);
+  }
+
+  h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  /* --- Option Cards --- */
+
+  .option-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+    transition: box-shadow 0.15s;
+  }
+
+  .option-card:hover {
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+
+  .option-card.recommended {
+    border-color: var(--accent);
+    border-width: 2px;
+  }
+
+  .option-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .option-letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+
+  .option-letter.a { background: var(--accent-light); color: var(--accent); }
+  .option-letter.b { background: var(--green-light); color: var(--green); }
+  .option-letter.c { background: var(--orange-light); color: var(--orange); }
+  .option-letter.d { background: #f3e8ff; color: #7c3aed; }
+
+  .badge {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: white;
+  }
+
+  /* --- Metadata Grid --- */
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.5rem;
+    margin: 0.75rem 0;
+  }
+
+  .meta-item {
+    font-size: 0.875rem;
+  }
+
+  .meta-item strong {
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  /* --- Pros / Cons --- */
+
+  .pros-cons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  .pros li { color: var(--green); }
+  .cons li { color: var(--red); }
+  .pros li span, .cons li span { color: var(--text); }
+
+  .pros, .cons {
+    list-style: none;
+    padding: 0;
+  }
+
+  .pros li::before { content: "+  "; font-weight: 700; }
+  .cons li::before { content: "\2212  "; font-weight: 700; }
+
+  /* --- Comparison Table --- */
+
+  .comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    margin: 1rem 0;
+    background: var(--card);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .comparison-table th {
+    background: var(--code-bg);
+    font-weight: 600;
+    text-align: left;
+    padding: 0.6rem 0.75rem;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .comparison-table td {
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  .comparison-table tr:last-child td { border-bottom: none; }
+
+  .comparison-table td:first-child {
+    font-weight: 500;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .highlight { font-weight: 600; color: var(--accent); }
+
+  /* --- Code Blocks (mac-window style) --- */
+
+  .code-section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 1rem 0;
+  }
+
+  .code-header {
+    background: var(--code-bg);
+    padding: 0.5rem 1rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .code-header .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .code-header .dot.r { background: #ef4444; }
+  .code-header .dot.y { background: #f59e0b; }
+  .code-header .dot.g { background: #22c55e; }
+
+  pre {
+    padding: 1rem;
+    overflow-x: auto;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    font-family: 'SF Mono', 'Fira Code', 'Menlo', monospace;
+  }
+
+  /* Let highlight.js theme handle code colors */
+  pre code.hljs {
+    padding: 0;
+    background: transparent;
+  }
+
+  /* --- Note Box --- */
+
+  .note-box {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    font-size: 0.875rem;
+    margin: 1.5rem 0;
+  }
+
+  .note-box strong { color: #92400e; }
+
+  /* --- Checklist --- */
+
+  .checklist {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0;
+  }
+
+  .checklist li {
+    padding: 0.35rem 0;
+    padding-left: 1.75rem;
+    position: relative;
+    font-size: 0.9rem;
+  }
+
+  .checklist li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55rem;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--border);
+    border-radius: 4px;
+  }
+
+  /* --- Numbered Questions --- */
+
+  .questions {
+    counter-reset: q;
+    list-style: none;
+    padding: 0;
+  }
+
+  .questions li {
+    counter-increment: q;
+    padding: 0.5rem 0;
+    padding-left: 2rem;
+    position: relative;
+    font-size: 0.9rem;
+  }
+
+  .questions li::before {
+    content: counter(q);
+    position: absolute;
+    left: 0;
+    top: 0.5rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    background: var(--code-bg);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 1rem; }
+    .pros-cons { grid-template-columns: 1fr; }
+    .meta-grid { grid-template-columns: 1fr; }
+  }
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-light.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<!-- Add language modules as needed, e.g.: -->
+<!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/applescript.min.js"></script> -->
+</head>
+<body>
+
+<h1>{{NAME}}</h1>
+<p class="subtitle">One-line description of the analysis</p>
+
+<h2>Goal</h2>
+<p>What problem are we solving and what does success look like?</p>
+
+<!-- ─── OPTIONS ─── -->
+<h2>Options</h2>
+
+<!-- Option A (add class="recommended" to the card div to highlight) -->
+<div class="option-card recommended">
+  <div class="option-header">
+    <span class="option-letter a">A</span>
+    <h3>Option Name</h3>
+    <span class="badge">Recommended</span>
+  </div>
+  <p style="font-size:0.9rem; color:var(--muted); margin-bottom:0.5rem;">Brief description of this approach.</p>
+  <div class="meta-grid">
+    <div class="meta-item"><strong>Key:</strong> Value</div>
+    <div class="meta-item"><strong>Key:</strong> Value</div>
+  </div>
+  <div class="pros-cons">
+    <ul class="pros">
+      <li><span>Pro one</span></li>
+      <li><span>Pro two</span></li>
+    </ul>
+    <ul class="cons">
+      <li><span>Con one</span></li>
+      <li><span>Con two</span></li>
+    </ul>
+  </div>
+</div>
+
+<div class="option-card">
+  <div class="option-header">
+    <span class="option-letter b">B</span>
+    <h3>Option Name</h3>
+  </div>
+  <p style="font-size:0.9rem; color:var(--muted); margin-bottom:0.5rem;">Brief description of this approach.</p>
+  <div class="meta-grid">
+    <div class="meta-item"><strong>Key:</strong> Value</div>
+    <div class="meta-item"><strong>Key:</strong> Value</div>
+  </div>
+  <div class="pros-cons">
+    <ul class="pros">
+      <li><span>Pro one</span></li>
+    </ul>
+    <ul class="cons">
+      <li><span>Con one</span></li>
+    </ul>
+  </div>
+</div>
+
+<!-- Add more option cards (c, d) as needed -->
+
+<!-- ─── COMPARISON TABLE ─── -->
+<h2>Comparison</h2>
+<table class="comparison-table">
+  <thead>
+    <tr>
+      <th></th>
+      <th>Option A</th>
+      <th>Option B</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Criterion</td>
+      <td><span class="highlight">Best value</span></td>
+      <td>Other value</td>
+    </tr>
+    <tr>
+      <td>Criterion</td>
+      <td>Value</td>
+      <td>Value</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ─── CODE BLOCKS ─── -->
+<h2>Code</h2>
+
+<div class="code-section">
+  <div class="code-header">
+    <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+    filename.ext
+  </div>
+  <pre><code class="language-plaintext">Your code here</code></pre>
+</div>
+
+<!-- ─── NOTE BOX ─── -->
+<div class="note-box">
+  <strong>Note:</strong> Additional context, caveats, or warnings.
+</div>
+
+<!-- ─── ACCEPTANCE CRITERIA ─── -->
+<h2>Acceptance Criteria</h2>
+<ul class="checklist">
+  <li>Criterion one</li>
+  <li>Criterion two</li>
+</ul>
+
+<!-- ─── OPEN QUESTIONS ─── -->
+<h2>Open Questions</h2>
+<ol class="questions">
+  <li><strong>Question?</strong> &mdash; Context or options.</li>
+  <li><strong>Question?</strong> &mdash; Context or options.</li>
+</ol>
+
+<script>hljs.highlightAll();</script>
+</body>
+</html>

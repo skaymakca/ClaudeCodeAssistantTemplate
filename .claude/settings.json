@@ -7,5 +7,18 @@
       "WebFetch(*)",
       "WebSearch(*)"
     ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".claude/hooks/show-recent-tasks.sh"
+          }
+        ]
+      }
+    ]
   }
 }
